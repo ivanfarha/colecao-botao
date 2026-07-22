@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Coleção de Botão ⚽</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#071410;font-family:'Segoe UI',Arial,sans-serif;color:#fff;min-height:100vh;font-size:14px}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+input[type=number]{-moz-appearance:textfield}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#071410}::-webkit-scrollbar-thumb{background:#1a3d28;border-radius:3px}
+.inp{width:100%;padding:8px 11px;border-radius:8px;border:1px solid #1a3d28;background:#060f0c;color:#fff;outline:none}
+.inp::placeholder{color:#2a4a38}
+.card{background:linear-gradient(145deg,#0d2318,#0a1e14);border-radius:16px;padding:16px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px)}
+.badge{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600;white-space:nowrap;margin:2px}
+.tog{flex:1;padding:8px 6px;border-radius:8px;cursor:pointer;font-size:11px;border:1px solid #1a3d28;background:transparent;color:#555;white-space:nowrap}
+.tog.on{font-weight:700}
+.fl{display:flex;gap:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+.gc{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.pg{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#071410;border-radius:9px;padding:8px 4px}
+.mi{text-align:center}
+.ml{font-size:9px;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.mv{font-size:11px;font-weight:700}
+.fld{margin-bottom:10px}
+.flb{display:block;font-size:10px;color:#777;margin-bottom:5px;letter-spacing:1px;text-transform:uppercase}
+.st{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:16px 0 10px;border-left:3px solid currentColor;padding-left:8px}
+.overlay{position:fixed;inset:0;background:#000000d8;z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow-y:auto}
+.modal{background:#0c1f16;border:1px solid #ffffff15;border-radius:20px;padding:24px;width:100%;max-width:560px;margin:auto}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1b6b3a;color:#fff;padding:10px 22px;border-radius:30px;font-size:13px;font-weight:700;z-index:9999;border:1px solid #4ade8044;display:none}
+.tab-btn{padding:9px 20px;border:none;background:transparent;cursor:pointer;color:#555;border-bottom:2px solid transparent;font-size:13px}
+.tab-btn.on{color:#4ade80;border-bottom-color:#4ade80}
+.hr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid #1a3d2822;margin-bottom:6px}
+.hr:hover{background:#4ade8011}
+.lb{position:fixed;inset:0;background:#000000ee;display:flex;align-items:center;justify-content:center;z-index:9000}
+.lbi{max-width:92vw;max-height:86vh;border-radius:14px;object-fit:contain}
+.lbb{position:absolute;width:36px;height:36px;border-radius:50%;border:none;background:#0c1f16;color:#4ade80;cursor:pointer;font-size:18px;font-weight:700}
+.thumb{width:48px;height:48px;border-radius:8px;overflow:hidden;cursor:pointer;border:1px solid #1a3d28;flex-shrink:0;transition:transform .15s}
+.thumb:hover{transform:scale(1.07)}
+.fslot{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid #1a3d28;background:#060f0c;display:flex;align-items:center;justify-content:center}
+.fslot img{width:100%;height:100%;object-fit:cover}
+.frm{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:none;background:#000000bb;color:#fff;cursor:pointer;font-size:11px;font-weight:700;line-height:20px;text-align:center}
+.fcapa{position:absolute;bottom:3px;left:3px;background:#1b6b3a;color:#4ade80;font-size:8px;padding:1px 5px;border-radius:6px;font-weight:800}
+.btn-s{background:linear-gradient(90deg,#1b6b3a,#0f4d2a);color:#fff;border:none;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;width:100%}
+.btn-c{background:transparent;color:#888;border:1px solid #1a3d28;border-radius:10px;padding:11px;cursor:pointer;width:100%}
+.pb{background:#060f0c;border-radius:12px;padding:12px 10px;display:grid;gap:10px}
+.cb{background:#f0629210;border:1px solid #f0629230;border-radius:9px;padding:10px 12px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div style="background:linear-gradient(180deg,#071a12,#071410);border-bottom:1px solid #ffffff0e;padding:18px 20px 0">
+  <div style="max-width:1080px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <div style="width:64px;height:64px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 35% 30%,#fff,#c8c8c8);display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px #4ade8066;border:2px solid #4ade8033">
+        <svg width="52" height="52" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="white" stroke="#111" stroke-width="6"/><polygon points="100,42 122,58 114,84 86,84 78,58" fill="#111"/><polygon points="122,58 154,52 166,82 144,96 114,84" fill="#111"/><polygon points="78,58 86,84 56,96 34,82 46,52" fill="#111"/><polygon points="166,82 182,112 164,136 144,120 144,96" fill="#111"/><polygon points="34,82 56,96 56,120 36,136 18,112" fill="#111"/><polygon points="164,136 154,162 124,168 114,144 144,120" fill="#111"/><polygon points="36,136 56,120 86,144 76,168 46,162" fill="#111"/><polygon points="124,168 100,180 76,168 86,144 114,144" fill="#111"/></svg>
+      </div>
+      <div>
+        <h1 style="font-size:20px;font-weight:800;color:#fff">Minha Coleção</h1>
+        <div style="font-size:11px;color:#4ade80;letter-spacing:2px;text-transform:uppercase;font-weight:600">Futebol de Botão · Gestão Profissional</div>
+      </div>
+      <button onclick="openModal()" style="margin-left:auto;padding:9px 18px;border-radius:11px;background:linear-gradient(90deg,#1b6b3a,#0f4d2a);border:none;color:#fff;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap">+ Novo Time</button>
+    </div>
+    <div style="display:flex">
+      <button class="tab-btn on" id="tb-c" onclick="goTab('c')">🗂 Coleção</button>
+      <button class="tab-btn" id="tb-s" onclick="goTab('s')">📊 Estatísticas</button>
+      <button class="tab-btn" id="tb-h" onclick="goTab('h')" id="tb-h">🕐 Histórico</button>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:1080px;margin:0 auto;padding:22px 14px">
+  <!-- Coleção -->
+  <div id="pg-c">
+    <div style="background:#0c1f16;border-radius:13px;padding:12px 14px;margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input class="inp" style="max-width:220px" placeholder="🔍 Buscar…" id="fb" oninput="renderCards()"/>
+      <select class="inp" style="max-width:140px" id="fg" onchange="renderCards()"><option value="">Goleiro (todos)</option><option value="sim">Com Goleiro</option><option value="nao">Sem Goleiro</option></select>
+      <select class="inp" style="max-width:130px" id="fz" onchange="renderCards()"><option value="">Zaga (todas)</option><option value="alta">Zaga Alta</option><option value="baixa">Zaga Baixa</option></select>
+      <select class="inp" style="max-width:160px" id="fo" onchange="renderCards()"><option value="nome">Nome</option><option value="pago">Pago</option><option value="venda">Venda</option><option value="lucro">Lucro</option></select>
+      <span id="fc" style="color:#444;font-size:12px;margin-left:auto"></span>
+    </div>
+    <div class="gc" id="cards"></div>
+  </div>
+  <!-- Stats -->
+  <div id="pg-s" style="display:none"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-bottom:14px" id="sc"></div><div style="background:#0c1f16;border-radius:13px;padding:18px" id="sf"></div></div>
+  <!-- Hist -->
+  <div id="pg-h" style="display:none">
+    <div id="hdet" style="display:none;background:#0c1f16;border-radius:13px;padding:18px;border:1px solid #4ade8022;margin-bottom:14px"></div>
+    <div style="background:#0c1f16;border-radius:13px;padding:18px"><div style="display:flex;align-items:center;margin-bottom:16px;gap:10px"><h3 style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#555;font-weight:600">Histórico</h3><span id="hc" style="font-size:10px;color:#1b6b3a;background:#4ade8011;padding:2px 8px;border-radius:10px;margin-left:auto"></span></div><div id="hl"></div></div>
+  </div>
+</div>
+
+<!-- MODAL PRÉ-CONSTRUÍDO (sempre no DOM, só escondido) -->
+<div class="overlay" id="modal" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h2 id="m-title" style="font-size:19px;font-weight:800;margin:0 0 4px"></h2>
+    <p style="color:#555;font-size:12px;margin:0 0 4px">Dados técnicos do botão</p>
+
+    <div class="st" style="color:#4ade80">🏷️ Identificação</div>
+    <div class="fld"><label class="flb">Nome do Time</label><input id="m-nome" class="inp" placeholder="Ex: Flamengo"/></div>
+    <div class="fld"><label class="flb">Fotos <span style="font-size:9px;color:#444;text-transform:none">(até 4)</span></label>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="m-fotos"></div>
+      <div style="font-size:10px;color:#2a4a38;margin-top:5px">1ª foto = capa do card</div>
+    </div>
+    <div class="g2" style="margin-bottom:10px">
+      <div class="fld" style="margin:0"><label class="flb">Fabricante</label><input id="m-fab" class="inp" placeholder="Ex: Fracave"/></div>
+      <div><label class="flb">Cor</label><input type="color" id="m-cor" style="width:44px;height:36px;border:1px solid #1a3d28;border-radius:9px;cursor:pointer;background:#060f0c;padding:3px"/></div>
+    </div>
+    <div class="g2" style="margin-bottom:10px">
+      <div class="fld" style="margin:0"><label class="flb">Decoração</label><select id="m-dec" class="inp"><option>Laser</option><option>UV</option></select></div>
+      <div class="fld" style="margin:0"><label class="flb">Condição</label><select id="m-con" class="inp"><option>Novo</option><option>Ótimo</option><option>Bom</option><option>Regular</option><option>Para restaurar</option></select></div>
+    </div>
+    <div class="fld"><label class="flb">Decoração Especial</label>
+      <div class="fl">
+        <button class="tog on" data-group="decEsp" data-v="" data-c="#888" onclick="onTog(this)" style="color:#888;border-color:#888;background:#88822">Nenhuma</button>
+        <button class="tog" data-group="decEsp" data-v="Ficha de Poker" data-c="#f9a825" onclick="onTog(this)">🃏 Ficha de Poker</button>
+        <button class="tog" data-group="decEsp" data-v="Madrepérola" data-c="#f9a825" onclick="onTog(this)">🌙 Madrepérola</button>
+      </div>
+    </div>
+    <div class="fld"><label class="flb">Tipo de Botão</label>
+      <div class="fl">
+        <button class="tog" data-group="tipo" data-v="argola" data-c="#ba68c8" onclick="onTog(this)">⭕ Argola</button>
+        <button class="tog" data-group="tipo" data-v="pin" data-c="#ffd54f" onclick="onTog(this)">📌 Pin</button>
+        <button class="tog on" data-group="tipo" data-v="fechado" data-c="#80cbc4" onclick="onTog(this)" style="color:#80cbc4;border-color:#80cbc4;background:#80cbc422">🔒 Fechado</button>
+      </div>
+    </div>
+
+    <div class="st" style="color:#80cbc4">⚙️ Configuração</div>
+    <div class="fld"><label class="flb">Goleiro</label>
+      <div class="fl">
+        <button class="tog on" data-group="goleiro" data-v="true" data-c="#66bb6a" onclick="onTog(this)" style="color:#66bb6a;border-color:#66bb6a;background:#66bb6a22">✓ Com Goleiro</button>
+        <button class="tog" data-group="goleiro" data-v="false" data-c="#ef5350" onclick="onTog(this)">✗ Sem Goleiro</button>
+      </div>
+    </div>
+    <div class="fld"><label class="flb">Zaga</label>
+      <div class="fl">
+        <button class="tog on" data-group="zaga" data-v="true" data-c="#4ade80" onclick="onTog(this)" style="color:#4ade80;border-color:#4ade80;background:#4ade8022">▲ Zaga Alta</button>
+        <button class="tog" data-group="zaga" data-v="false" data-c="#ce93d8" onclick="onTog(this)">▼ Zaga Baixa</button>
+      </div>
+    </div>
+
+    <div class="st" style="color:#80cbc4">🛡️ Medidas — Zagueiro</div>
+    <div class="pb">
+      <div class="g3">
+        <div class="fld" style="margin:0"><label class="flb">Diâmetro <span style="font-size:9px;color:#444;text-transform:none">(mm)</span></label><input id="zag-d" class="inp" type="number" step=".1" placeholder="42"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Altura <span style="font-size:9px;color:#444;text-transform:none">(mm)</span></label><input id="zag-a" class="inp" type="number" step=".1" placeholder="8"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Cava <span style="font-size:9px;color:#444;text-transform:none">(mm)</span></label><input id="zag-c" class="inp" type="number" step=".1" placeholder="3.5"/></div>
+      </div>
+      <div class="g4">
+        <div class="fld" style="margin:0"><label class="flb">Atrito <span style="font-size:9px;color:#444;text-transform:none">(mm)</span></label><input id="zag-at" class="inp" type="number" step=".01" placeholder="1.2"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Grau <span style="font-size:9px;color:#444;text-transform:none">(°)</span></label><input id="zag-g" class="inp" type="number" step="1" placeholder="45"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Qtd.</label><input id="zag-q" class="inp" type="number" step="1" placeholder="4"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Peso <span style="font-size:9px;color:#444;text-transform:none">(g)</span></label><input id="zag-p" class="inp" type="number" step=".01" placeholder="3.5"/></div>
+      </div>
+      <div class="fld" style="margin:0"><label class="flb">Perfil</label>
+        <div class="fl">
+          <button class="tog on" data-group="zagperfil" data-v="reto" data-c="#80cbc4" onclick="onTog(this)" style="color:#80cbc4;border-color:#80cbc4;background:#80cbc422">▬ Reto</button>
+          <button class="tog" data-group="zagperfil" data-v="caida" data-c="#f06292" onclick="onTog(this)">◣ Com Caída</button>
+        </div>
+      </div>
+      <div id="zag-caida" style="display:none" class="cb">
+        <div class="fld" style="margin:0"><label class="flb">Grau da Caída <span style="font-size:9px;color:#444;text-transform:none">(°)</span></label><input id="zag-gc" class="inp" type="number" step=".5" placeholder="5" style="border-color:#f0629244"/></div>
+        <div style="font-size:10px;color:#f06292aa;margin-top:4px">ℹ️ Ângulo de inclinação</div>
+      </div>
+    </div>
+
+    <div class="st" style="color:#ffb74d">⚡ Medidas — Ataques</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="atk-tabs"></div>
+    <div class="fld"><label class="flb">Nome deste ataque</label><input id="atk-nome" class="inp" placeholder="Ex: Ataque Principal"/></div>
+    <div class="pb" id="atk-box">
+      <div class="g3">
+        <div class="fld" style="margin:0"><label class="flb">Diâmetro <span style="font-size:9px;color:#444;text-transform:none">(mm)</span></label><input id="atk-d" class="inp" type="number" step=".1" placeholder="42"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Altura <span style="font-size:9px;color:#444;text-transform:none">(mm)</span></label><input id="atk-a" class="inp" type="number" step=".1" placeholder="8"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Cava <span style="font-size:9px;color:#444;text-transform:none">(mm)</span></label><input id="atk-c" class="inp" type="number" step=".1" placeholder="3.5"/></div>
+      </div>
+      <div class="g4">
+        <div class="fld" style="margin:0"><label class="flb">Atrito <span style="font-size:9px;color:#444;text-transform:none">(mm)</span></label><input id="atk-at" class="inp" type="number" step=".01" placeholder="1.2"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Grau <span style="font-size:9px;color:#444;text-transform:none">(°)</span></label><input id="atk-g" class="inp" type="number" step="1" placeholder="45"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Qtd.</label><input id="atk-q" class="inp" type="number" step="1" placeholder="8"/></div>
+        <div class="fld" style="margin:0"><label class="flb">Peso <span style="font-size:9px;color:#444;text-transform:none">(g)</span></label><input id="atk-p" class="inp" type="number" step=".01" placeholder="3.5"/></div>
+      </div>
+      <div class="fld" style="margin:0"><label class="flb">Perfil</label>
+        <div class="fl">
+          <button class="tog on" data-group="atkperfil" data-v="reto" data-c="#ffb74d" onclick="onTog(this)" style="color:#ffb74d;border-color:#ffb74d;background:#ffb74d22">▬ Reto</button>
+          <button class="tog" data-group="atkperfil" data-v="caida" data-c="#f06292" onclick="onTog(this)">◣ Com Caída</button>
+        </div>
+      </div>
+      <div id="atk-caida" style="display:none" class="cb">
+        <div class="fld" style="margin:0"><label class="flb">Grau da Caída <span style="font-size:9px;color:#444;text-transform:none">(°)</span></label><input id="atk-gc" class="inp" type="number" step=".5" placeholder="5" style="border-color:#f0629244"/></div>
+        <div style="font-size:10px;color:#f06292aa;margin-top:4px">ℹ️ Ângulo de inclinação</div>
+      </div>
+    </div>
+
+    <div class="st" style="color:#e879f9">🎯 Melhor Palheta</div>
+    <div class="g2">
+      <div class="fld" style="margin:0"><label class="flb">Condução</label><input id="m-pal-c" class="inp" placeholder="Ex: Avestruz 0.88"/></div>
+      <div class="fld" style="margin:0"><label class="flb">Chute</label><input id="m-pal-s" class="inp" placeholder="Ex: Nylon 1.0"/></div>
+    </div>
+
+    <div class="st" style="color:#38bdf8">♟️ Estratégia de Jogo</div>
+    <div class="fld"><label class="flb">Melhor estratégia para este time</label><textarea id="m-estr" class="inp" rows="4" style="resize:vertical;line-height:1.6;min-height:88px" placeholder="Descreva: formação, pontos fortes…"></textarea></div>
+
+    <div class="st" style="color:#ffa726">💰 Financeiro</div>
+    <div class="g2">
+      <div class="fld" style="margin:0"><label class="flb">Valor Pago <span style="font-size:9px;color:#444;text-transform:none">(R$)</span></label><input id="m-pago" class="inp" type="number" step=".01" placeholder="0,00"/></div>
+      <div class="fld" style="margin:0"><label class="flb">Valor de Venda <span style="font-size:9px;color:#444;text-transform:none">(R$)</span></label><input id="m-venda" class="inp" type="number" step=".01" placeholder="0,00"/></div>
+    </div>
+    <div id="m-lucro" style="display:none;margin-top:6px;padding:7px 12px;border-radius:9px;background:#060f0c;font-size:12px"></div>
+
+    <div class="g2" style="margin-top:20px">
+      <button class="btn-c" onclick="closeModal()">Cancelar</button>
+      <button class="btn-s" onclick="mSave()">💾 Salvar Time</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" style="display:none" onclick="if(event.target.id==='lb')closeLb()">
+  <div style="position:relative"><img id="lbi" class="lbi"/><button class="lbb" style="top:-14px;right:-14px;background:#1b6b3a;color:#fff;font-size:16px" onclick="closeLb()">✕</button><button class="lbb" id="lbp" style="left:-22px;top:50%;transform:translateY(-50%)" onclick="lbNav(-1)">‹</button><button class="lbb" id="lbn" style="right:-22px;top:50%;transform:translateY(-50%)" onclick="lbNav(1)">›</button><div id="lbd" style="display:flex;justify-content:center;gap:6px;margin-top:10px"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+var _m={};
+function sg(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return _m[k]||null}}
+function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){_m[k]=v}}
+
+var T=sg('cb3-times')||[];
+var H=sg('cb3-hist')||[];
+var tabNow='c';
+var lbF=[],lbI=0;
+var MF=null,MAtk=null,editId=null;
+
+function persist(label){
+  ss('cb3-times',T);
+  H=[{ts:Date.now(),label:label,times:JSON.parse(JSON.stringify(T))}].concat(H).slice(0,50);
+  ss('cb3-hist',H);
+  showToast('✓ '+label);
+  renderAll();
+}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(function(){t.style.display='none';},3000);}
+
+function goTab(n){
+  ['c','s','h'].forEach(function(t){document.getElementById('pg-'+t).style.display=t===n?'block':'none';document.getElementById('tb-'+t).classList.toggle('on',t===n);});
+  tabNow=n;if(n==='s')renderStats();if(n==='h')renderHist();
+}
+function renderAll(){renderCards();if(tabNow==='s')renderStats();if(tabNow==='h')renderHist();var b=document.getElementById('tb-h');if(b)b.textContent='🕐 Histórico'+(H.length?' ('+H.length+')':'');}
+
+function esc(s){var d=document.createElement('div');d.textContent=String(s||'');return d.innerHTML;}
+function fR(v){return(v===''||v==null)?'—':'R$'+(parseFloat(v)||0);}
+function stars(c){var m={Novo:5,'Ótimo':4,Bom:3,Regular:2,'Para restaurar':1},n=m[c]||3,s='';for(var i=1;i<=5;i++)s+='<span style="color:'+(i<=n?'#f5c842':'#333')+';font-size:12px">★</span>';return s;}
+function badge(l,bg){return '<span class="badge" style="background:'+bg+'">'+l+'</span>';}
+function pgHTML(p,col){
+  function m(l,v,u){var s=(v!==''&&v!=null)?v+(u||''):'—';return '<div class="mi"><div class="ml">'+l+'</div><div class="mv" style="color:'+col+'">'+s+'</div></div>';}
+  var pf=p&&p.perfil==='caida'?'◣'+(p.grauCaida?' '+p.grauCaida+'°':''):'▬';
+  return '<div class="pg">'+m('Ø',p&&p.diametro,'mm')+m('Alt',p&&p.altura,'mm')+m('Cava',p&&p.cava,'mm')+m('Atrito',p&&p.atrito,'mm')+m('Grau',p&&p.grau,'°')+m('Peso',p&&p.peso,'g')+m('Qtd',p&&p.quantidade,'')+'<div class="mi"><div class="ml">Perfil</div><div class="mv" style="color:'+(p&&p.perfil==='caida'?'#f06292':col)+'">'+pf+'</div></div></div>';
+}
+
+function getFiltered(){
+  var b=(document.getElementById('fb')||{value:''}).value.toLowerCase();
+  var g=(document.getElementById('fg')||{value:''}).value;
+  var z=(document.getElementById('fz')||{value:''}).value;
+  var o=(document.getElementById('fo')||{value:'nome'}).value;
+  var t=T.filter(function(x){
+    if(b&&!(x.nome.toLowerCase().includes(b)||(x.fabricante||'').toLowerCase().includes(b)))return false;
+    if(g==='sim'&&!x.temGoleiro)return false;if(g==='nao'&&x.temGoleiro)return false;
+    if(z==='alta'&&!x.zagaAlta)return false;if(z==='baixa'&&x.zagaAlta)return false;
+    return true;
+  });
+  t.sort(function(a,b){
+    if(o==='nome')return a.nome.localeCompare(b.nome);
+    if(o==='pago')return(parseFloat(a.valorPago)||0)-(parseFloat(b.valorPago)||0);
+    if(o==='venda')return(parseFloat(a.valorVenda)||0)-(parseFloat(b.valorVenda)||0);
+    if(o==='lucro')return((parseFloat(a.valorVenda)||0)-(parseFloat(a.valorPago)||0))-((parseFloat(b.valorVenda)||0)-(parseFloat(b.valorPago)||0));
+    return 0;
+  });return t;
+}
+function renderCards(){
+  var list=getFiltered();
+  var fc=document.getElementById('fc');if(fc)fc.textContent=list.length+' time'+(list.length!==1?'s':'');
+  var c=document.getElementById('cards');if(!c)return;
+  if(!list.length){c.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px 20px"><div style="font-size:40px;margin-bottom:14px">🔘</div><div style="color:#4ade8066;font-size:16px;margin-bottom:6px">Coleção vazia</div><div style="color:#2a4a38;font-size:13px">Clique em <b style="color:#4ade8099">+ Novo Time</b></div></div>';return;}
+  c.innerHTML=list.map(function(t){
+    var atk=t.ataques.find(function(a){return a.id===t.ataqueAtivo;})||t.ataques[0];
+    var fotos=t.fotos||(t.foto?[t.foto]:[]);
+    var pg=parseFloat(t.valorPago)||0,vd=parseFloat(t.valorVenda)||0,lc=vd-pg;
+    var lcc=lc>0?'#66bb6a':lc<0?'#ef5350':'#888';
+    var lv=(pg||vd)?'R$'+lc:'—';
+    var capa=fotos[0]?'<img src="'+fotos[0]+'" style="width:100%;height:100%;object-fit:cover" onclick="openLb('+t.id+',0)">'
+      :'<span style="font-size:10px;font-weight:800">'+(atk&&atk.diametro?atk.diametro+'mm':'?mm')+'</span>';
+    var atkT='';
+    if(t.ataques.length>1){atkT='<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px">';t.ataques.forEach(function(a){var on=t.ataqueAtivo===a.id;atkT+='<button data-tid="'+t.id+'" data-aid="'+a.id+'" onclick="selAtkBtn(this)" style="padding:3px 10px;border-radius:20px;cursor:pointer;font-size:10px;border:1px solid '+(on?'#ffb74d':'#1a3d28')+';background:'+(on?'#ffb74d22':'transparent')+';color:'+(on?'#ffb74d':'#555')+';font-weight:'+(on?'700':'400')+'">'+esc(a.nome)+'</button>';});atkT+='</div>';}
+    var bgs='<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px">'+badge(t.temGoleiro?'✓ Goleiro':'✗ Sem Goleiro',t.temGoleiro?'#1b5e20':'#4a0000')+badge(t.zagaAlta?'▲ Zaga Alta':'▼ Zaga Baixa',t.zagaAlta?'#0f4d2a':'#37474f')+badge(t.tipoTime==='argola'?'⭕ Argola':t.tipoTime==='pin'?'📌 Pin':'🔒 Fechado',t.tipoTime==='argola'?'#4a235a':t.tipoTime==='pin'?'#7b5800':'#1a3d28')+(t.decoracaoEspecial?badge(t.decoracaoEspecial==='Ficha de Poker'?'🃏 Ficha':'🌙 Madrepérola','#7a4a00'):'')+badge(t.condicao,'#263238')+'</div>';
+    var pal=t.palheta&&(t.palheta.conducao||t.palheta.chute)?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;background:#1a0a2e44;border:1px solid #e879f922;border-radius:9px;padding:8px 10px"><div><div style="font-size:9px;color:#e879f988;text-transform:uppercase;margin-bottom:3px">🎯 Condução</div><div style="font-size:12px;font-weight:600;color:#e879f9">'+(t.palheta.conducao||'—')+'</div></div><div><div style="font-size:9px;color:#e879f988;text-transform:uppercase;margin-bottom:3px">⚡ Chute</div><div style="font-size:12px;font-weight:600;color:#e879f9">'+(t.palheta.chute||'—')+'</div></div></div>':'';
+    var estr=t.estrategia?'<div style="margin-bottom:10px;background:#071e2e55;border:1px solid #38bdf822;border-radius:9px;padding:9px 11px"><div style="font-size:9px;color:#38bdf888;text-transform:uppercase;margin-bottom:4px;font-weight:700">♟️ Estratégia</div><div style="font-size:11px;color:#94d4f0;line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">'+esc(t.estrategia)+'</div></div>':'';
+    var thumbs=fotos.length>1?'<div style="display:flex;gap:6px;margin-bottom:10px">'+fotos.slice(1).map(function(s,i){return '<div class="thumb" onclick="openLb('+t.id+','+(i+1)+')"><img src="'+s+'" style="width:100%;height:100%;object-fit:cover"></div>';}).join('')+'</div>':'';
+    return '<div class="card" style="border:2px solid '+t.cor+'44"><div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:'+t.cor+';border-radius:16px 0 0 16px"></div><div style="display:flex;justify-content:space-between;align-items:flex-start;padding-left:4px;margin-bottom:6px"><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:800;color:#fff">'+esc(t.nome)+'</div><div style="font-size:10px;color:#555;text-transform:uppercase;margin-top:1px">'+(t.fabricante||'—')+' · '+t.decoracao+'</div></div><div style="width:52px;height:52px;border-radius:10px;flex-shrink:0;overflow:hidden;background:'+(fotos[0]?'transparent':'radial-gradient(circle at 35% 35%,'+t.cor+'cc,'+t.cor+'44)')+';border:2px solid '+t.cor+'88;display:flex;align-items:center;justify-content:center;'+(fotos[0]?'cursor:pointer':'')+'">'+ capa+'</div></div><div style="padding-left:4px;margin-bottom:10px">'+stars(t.condicao)+'</div><div style="margin-bottom:10px"><div style="font-size:9px;color:#80cbc4;text-transform:uppercase;letter-spacing:2px;margin-bottom:5px;font-weight:700">🛡️ Zagueiro</div>'+pgHTML(t.zagueiro,'#80cbc4')+'</div><div style="margin-bottom:10px"><div style="font-size:9px;color:#ffb74d;text-transform:uppercase;letter-spacing:2px;margin-bottom:5px;font-weight:700">⚡ Ataque'+(t.ataques.length>1?'s':'')+'</div>'+atkT+pgHTML(atk,'#ffb74d')+'</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px">'+[['Pago',fR(t.valorPago),'#888'],['Venda',fR(t.valorVenda),'#4ade80'],['Lucro',lv,lcc]].map(function(x){return '<div style="text-align:center"><div style="font-size:9px;color:#555;text-transform:uppercase;margin-bottom:2px">'+x[0]+'</div><div style="font-size:11px;font-weight:700;color:'+x[2]+'">'+x[1]+'</div></div>';}).join('')+'</div>'+bgs+pal+estr+thumbs+'<div style="display:flex;gap:6px"><button data-id="'+t.id+'" onclick="openModal(this.dataset.id)" style="flex:1;padding:7px 0;border-radius:8px;border:1px solid #ffffff22;background:#ffffff0d;color:#ccc;cursor:pointer">✎ Editar</button><button data-id="'+t.id+'" onclick="del(this.dataset.id)" style="padding:7px 12px;border-radius:8px;border:1px solid #ef535033;background:#ef535011;color:#ef5350;cursor:pointer">✕</button></div></div>';
+  }).join('');
+}
+function selAtkBtn(btn){var tid=parseInt(btn.dataset.tid),aid=btn.dataset.aid;T=T.map(function(t){return t.id===tid?Object.assign({},t,{ataqueAtivo:aid}):t;});ss('cb3-times',T);renderCards();}
+function del(id){id=parseInt(id);var t=T.find(function(x){return x.id===id;});if(!confirm('Remover "'+t.nome+'"?'))return;T=T.filter(function(x){return x.id!==id;});persist('Removido: '+t.nome);}
+
+// lightbox
+function openLb(tid,idx){var t=T.find(function(x){return x.id===tid;});if(!t)return;lbF=t.fotos||(t.foto?[t.foto]:[]);if(!lbF.length)return;lbI=idx;document.getElementById('lb').style.display='flex';renderLb();}
+function closeLb(){document.getElementById('lb').style.display='none';}
+function lbNav(d){lbI=(lbI+d+lbF.length)%lbF.length;renderLb();}
+function lbGo(i){lbI=i;renderLb();}
+function renderLb(){document.getElementById('lbi').src=lbF[lbI];document.getElementById('lbd').innerHTML=lbF.map(function(_,i){return '<div onclick="lbGo('+i+')" style="width:8px;height:8px;border-radius:50%;background:'+(i===lbI?'#4ade80':'#2a4a38')+';cursor:pointer"></div>';}).join('');document.getElementById('lbp').style.display=lbF.length>1?'':'none';document.getElementById('lbn').style.display=lbF.length>1?'':'none';}
+
+// stats
+function renderStats(){
+  var inv=T.reduce(function(s,t){return s+(parseFloat(t.valorPago)||0);},0);
+  var luc=T.reduce(function(s,t){return s+(parseFloat(t.valorVenda)||0)-(parseFloat(t.valorPago)||0);},0);
+  document.getElementById('sc').innerHTML=[{l:'Times',v:T.length,i:'🔘',c:'#4ade80'},{l:'Com Goleiro',v:T.filter(function(t){return t.temGoleiro;}).length,i:'🥅',c:'#66bb6a'},{l:'Zaga Alta',v:T.filter(function(t){return t.zagaAlta;}).length,i:'▲',c:'#80cbc4'},{l:'Investido',v:'R$'+inv.toFixed(0),i:'💰',c:'#ffa726'},{l:'Lucro',v:'R$'+luc.toFixed(0),i:'📈',c:luc>=0?'#66bb6a':'#ef5350'}].map(function(s){return '<div style="background:#0c1f16;border-radius:13px;padding:14px 12px;text-align:center;border:1px solid '+s.c+'22"><div style="font-size:24px;margin-bottom:4px">'+s.i+'</div><div style="font-size:17px;font-weight:700;color:'+s.c+'">'+s.v+'</div><div style="font-size:9px;color:#555;margin-top:3px;text-transform:uppercase;letter-spacing:1px">'+s.l+'</div></div>';}).join('');
+  var fabs={};T.forEach(function(t){if(t.fabricante)fabs[t.fabricante]=(fabs[t.fabricante]||0)+1;});
+  var sf=document.getElementById('sf');if(!Object.keys(fabs).length){sf.innerHTML='';return;}
+  sf.innerHTML='<h3 style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#555;font-weight:600;margin-bottom:14px">Por Fabricante</h3>'+Object.entries(fabs).map(function(e){return '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:90px;font-size:12px;color:#ccc">'+esc(e[0])+'</span><div style="flex:1;height:7px;background:#071410;border-radius:4px;overflow:hidden"><div style="width:'+(e[1]/T.length*100)+'%;height:100%;background:linear-gradient(90deg,#1b6b3a,#4ade80);border-radius:4px"></div></div><span style="font-size:12px;color:#4ade80;width:18px;text-align:right">'+e[1]+'</span></div>';}).join('');
+}
+
+// hist
+function renderHist(){
+  document.getElementById('hc').textContent=H.length+'/50';
+  var hl=document.getElementById('hl');
+  if(!H.length){hl.innerHTML='<div style="color:#333;font-size:13px;text-align:center;padding:30px 0">Nenhuma alteração ainda.</div>';return;}
+  hl.innerHTML=H.map(function(s,i){var d=new Date(s.ts),dt=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return '<div class="hr" style="background:'+(i===0?'#0f4d2a22':'#071410')+';border-color:'+(i===0?'#4ade8033':'#1a3d2822')+'" onclick="verSnap('+i+')"><div style="width:28px;height:28px;border-radius:50%;flex-shrink:0;background:'+(i===0?'#1b6b3a':'#1a3d28')+';display:flex;align-items:center;justify-content:center;font-size:11px;color:'+(i===0?'#4ade80':'#555')+';font-weight:700">'+(i===0?'●':H.length-i)+'</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;color:'+(i===0?'#4ade80':'#ccc')+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+s.label+(i===0?' <span style="font-size:9px;background:#4ade8011;color:#4ade8088;padding:1px 6px;border-radius:8px">ATUAL</span>':'')+'</div><div style="font-size:10px;color:#444;margin-top:2px">'+dt+'</div></div><div style="font-size:10px;color:#333">'+s.times.length+' time'+(s.times.length!==1?'s':'')+'</div><div style="font-size:10px;color:#1b6b3a">ver →</div></div>';}).join('');
+}
+function verSnap(i){var s=H[i],d=new Date(s.ts),dt=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});var el=document.getElementById('hdet');el.style.display='block';el.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><div style="flex:1"><div style="font-size:13px;font-weight:700;color:#4ade80">'+s.label+'</div><div style="font-size:11px;color:#555;margin-top:2px">'+dt+'</div></div><button onclick="restaurar('+i+')" style="padding:8px 16px;border-radius:9px;border:1px solid #4ade8044;background:#4ade8011;color:#4ade80;cursor:pointer;font-weight:700">↩ Restaurar</button><button onclick="document.getElementById(\'hdet\').style.display=\'none\'" style="padding:8px 12px;border-radius:9px;border:1px solid #1a3d28;background:transparent;color:#555;cursor:pointer">✕</button></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px">'+s.times.map(function(t){return '<div style="background:#071410;border-radius:10px;padding:10px 12px;border:1px solid '+t.cor+'33"><div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><span style="width:8px;height:8px;border-radius:50%;background:'+t.cor+';display:inline-block"></span><span style="font-weight:700;color:#fff;font-size:13px">'+esc(t.nome)+'</span></div><div style="font-size:10px;color:#555">'+(t.fabricante||'—')+' · '+t.decoracao+'</div><div style="font-size:10px;color:#4ade80;margin-top:4px">Zg '+(t.zagueiro&&t.zagueiro.diametro||'—')+'mm · '+t.ataques.length+' atq</div></div>';}).join('')+'</div>';}
+function restaurar(i){if(!confirm('Restaurar?'))return;T=JSON.parse(JSON.stringify(H[i].times));document.getElementById('hdet').style.display='none';goTab('c');persist('Restaurado');}
+
+// ── MODAL: abre instantaneamente, preenche campos existentes ──────────────────
+function openModal(id){
+  editId=id?parseInt(id):null;
+  var t=editId?T.find(function(x){return x.id===editId;}):null;
+  MF=t?JSON.parse(JSON.stringify(t)):{
+    nome:'',fabricante:'',cor:'#e42025',decoracao:'Laser',condicao:'Bom',
+    decoracaoEspecial:'',fotos:[],valorPago:'',valorVenda:'',tipoTime:'fechado',
+    palheta:{conducao:'',chute:''},estrategia:'',temGoleiro:true,zagaAlta:false,
+    zagueiro:{diametro:'',altura:'',cava:'',atrito:'',grau:'',perfil:'reto',grauCaida:'',quantidade:'',peso:''},
+    ataques:[{id:'atk1',nome:'Ataque 1',diametro:'',altura:'',cava:'',atrito:'',grau:'',perfil:'reto',grauCaida:'',quantidade:'',peso:''}],
+    ataqueAtivo:'atk1'
+  };
+  MAtk=MF.ataqueAtivo||MF.ataques[0].id;
+
+  // mostrar modal imediatamente
+  document.getElementById('modal').style.display='flex';
+  document.getElementById('m-title').textContent=editId?'Editar Time':'Novo Time';
+
+  // preencher campos simples
+  v('m-nome',MF.nome);v('m-fab',MF.fabricante);
+  document.getElementById('m-cor').value=MF.cor||'#e42025';
+  sv('m-dec',MF.decoracao);sv('m-con',MF.condicao);
+  v('m-pal-c',(MF.palheta&&MF.palheta.conducao)||'');
+  v('m-pal-s',(MF.palheta&&MF.palheta.chute)||'');
+  document.getElementById('m-estr').value=MF.estrategia||'';
+  v('m-pago',MF.valorPago);v('m-venda',MF.valorVenda);
+
+  // toggles
+  setTog('decEsp',MF.decoracaoEspecial||'');
+  setTog('tipo',MF.tipoTime||'fechado');
+  setTog('goleiro',String(MF.temGoleiro));
+  setTog('zaga',String(MF.zagaAlta));
+
+  // zagueiro
+  fillPeca('zag',MF.zagueiro);
+
+  // ataques tabs + peca
+  rebuildAtkTabs();
+  fillAtkPeca();
+
+  // fotos
+  renderFotos();
+  updateLucro();
+}
+
+function closeModal(){document.getElementById('modal').style.display='none';MF=null;MAtk=null;}
+
+// ── helpers de preenchimento ──────────────────────────────────────────────────
+function v(id,val){var el=document.getElementById(id);if(el)el.value=val||'';}
+function sv(id,val){var el=document.getElementById(id);if(el){for(var i=0;i<el.options.length;i++){if(el.options[i].value===val||el.options[i].text===val){el.selectedIndex=i;break;}}}}
+
+function setTog(group,val){
+  document.querySelectorAll('[data-group="'+group+'"]').forEach(function(b){
+    var on=b.dataset.v===String(val);
+    var c=b.dataset.c;
+    b.classList.toggle('on',on);
+    b.style.color=on?c:'#555';
+    b.style.borderColor=on?c:'#1a3d28';
+    b.style.background=on?c+'22':'transparent';
+  });
+}
+
+function onTog(btn){
+  var g=btn.dataset.group,val=btn.dataset.v,c=btn.dataset.c;
+  // update MF
+  if(g==='goleiro')MF.temGoleiro=val==='true';
+  else if(g==='zaga')MF.zagaAlta=val==='true';
+  else if(g==='tipo')MF.tipoTime=val;
+  else if(g==='decEsp')MF.decoracaoEspecial=val;
+  else if(g==='zagperfil'){MF.zagueiro.perfil=val;document.getElementById('zag-caida').style.display=val==='caida'?'block':'none';}
+  else if(g==='atkperfil'){var a=MF.ataques.find(function(x){return x.id===MAtk;});if(a)a.perfil=val;document.getElementById('atk-caida').style.display=val==='caida'?'block':'none';}
+  setTog(g,val);
+}
+
+function fillPeca(px,p){
+  v(px+'-d',p&&p.diametro);v(px+'-a',p&&p.altura);v(px+'-c',p&&p.cava);
+  v(px+'-at',p&&p.atrito);v(px+'-g',p&&p.grau);v(px+'-q',p&&p.quantidade);v(px+'-p',p&&p.peso);
+  v(px+'-gc',p&&p.grauCaida);
+  var perf=p&&p.perfil==='caida';
+  setTog(px+'perfil',p&&p.perfil||'reto');
+  document.getElementById(px+'-caida').style.display=perf?'block':'none';
+}
+
+// sync peca inputs → MF (called via oninput on inputs)
+function syncZag(){var z=MF.zagueiro;z.diametro=gv('zag-d');z.altura=gv('zag-a');z.cava=gv('zag-c');z.atrito=gv('zag-at');z.grau=gv('zag-g');z.quantidade=gv('zag-q');z.peso=gv('zag-p');z.grauCaida=gv('zag-gc');}
+function syncAtk(){var a=MF.ataques.find(function(x){return x.id===MAtk;});if(!a)return;a.diametro=gv('atk-d');a.altura=gv('atk-a');a.cava=gv('atk-c');a.atrito=gv('atk-at');a.grau=gv('atk-g');a.quantidade=gv('atk-q');a.peso=gv('atk-p');a.grauCaida=gv('atk-gc');}
+function gv(id){var el=document.getElementById(id);return el?el.value:'';}
+
+// wire inputs to sync
+document.addEventListener('DOMContentLoaded',function(){
+  ['zag-d','zag-a','zag-c','zag-at','zag-g','zag-q','zag-p','zag-gc'].forEach(function(id){var el=document.getElementById(id);if(el)el.oninput=syncZag;});
+  ['atk-d','atk-a','atk-c','atk-at','atk-g','atk-q','atk-p','atk-gc'].forEach(function(id){var el=document.getElementById(id);if(el)el.oninput=syncAtk;});
+  document.getElementById('atk-nome').oninput=function(){var a=MF&&MF.ataques.find(function(x){return x.id===MAtk;});if(a)a.nome=this.value;};
+  document.getElementById('m-nome').oninput=function(){if(MF)MF.nome=this.value;};
+  document.getElementById('m-fab').oninput=function(){if(MF)MF.fabricante=this.value;};
+  document.getElementById('m-cor').oninput=function(){if(MF)MF.cor=this.value;};
+  document.getElementById('m-dec').onchange=function(){if(MF)MF.decoracao=this.value;};
+  document.getElementById('m-con').onchange=function(){if(MF)MF.condicao=this.value;};
+  document.getElementById('m-pal-c').oninput=function(){if(MF){MF.palheta=MF.palheta||{};MF.palheta.conducao=this.value;}};
+  document.getElementById('m-pal-s').oninput=function(){if(MF){MF.palheta=MF.palheta||{};MF.palheta.chute=this.value;}};
+  document.getElementById('m-estr').oninput=function(){if(MF)MF.estrategia=this.value;};
+  document.getElementById('m-pago').oninput=function(){if(MF){MF.valorPago=this.value;updateLucro();}};
+  document.getElementById('m-venda').oninput=function(){if(MF){MF.valorVenda=this.value;updateLucro();}};
+});
+function updateLucro(){var p=parseFloat(document.getElementById('m-pago').value)||0,vd=parseFloat(document.getElementById('m-venda').value)||0,el=document.getElementById('m-lucro');if(p||vd){var l=vd-p;el.textContent='Lucro: R$'+l.toFixed(2);el.style.color=l>=0?'#66bb6a':'#ef5350';el.style.display='block';}else el.style.display='none';}
+
+// ataques
+function rebuildAtkTabs(){
+  var el=document.getElementById('atk-tabs');if(!el)return;
+  el.innerHTML=MF.ataques.map(function(a){var on=a.id===MAtk;return '<div style="display:flex"><button data-id="'+a.id+'" onclick="mSelAtk(this.dataset.id)" style="padding:6px 13px;border-radius:'+(MF.ataques.length>1?'9px 0 0 9px':'9px')+';cursor:pointer;border:1px solid '+(on?'#ffb74d':'#1a3d28')+';'+(MF.ataques.length>1?'border-right:none;':'')+';background:'+(on?'#ffb74d22':'transparent')+';color:'+(on?'#ffb74d':'#666')+';font-weight:'+(on?700:400)+'">'+esc(a.nome)+'</button>'+(MF.ataques.length>1?'<button data-id="'+a.id+'" onclick="mRemAtk(this.dataset.id)" style="padding:6px 8px;border-radius:0 9px 9px 0;cursor:pointer;border:1px solid '+(on?'#ffb74d':'#1a3d28')+';background:#ef535011;color:#ef5350">✕</button>':'')+'</div>';}).join('')+
+  '<button onclick="mAddAtk()" style="padding:6px 12px;border-radius:9px;cursor:pointer;border:1px dashed #1a3d28;background:transparent;color:#555">+ Ataque</button>';
+}
+function fillAtkPeca(){var a=MF.ataques.find(function(x){return x.id===MAtk;});fillPeca('atk',a);document.getElementById('atk-nome').value=a?a.nome:'';}
+function mSelAtk(id){syncAtk();MAtk=id;rebuildAtkTabs();fillAtkPeca();}
+function mAddAtk(){syncAtk();var id='atk'+Date.now();MF.ataques.push({id:id,nome:'Ataque '+MF.ataques.length+1,diametro:'',altura:'',cava:'',atrito:'',grau:'',perfil:'reto',grauCaida:'',quantidade:'',peso:''});MAtk=id;rebuildAtkTabs();fillAtkPeca();}
+function mRemAtk(id){syncAtk();if(MF.ataques.length===1)return;MF.ataques=MF.ataques.filter(function(a){return a.id!==id;});if(MAtk===id)MAtk=MF.ataques[0].id;rebuildAtkTabs();fillAtkPeca();}
+
+// fotos
+function renderFotos(){
+  var el=document.getElementById('m-fotos');if(!el)return;
+  var fotos=MF.fotos||[];el.innerHTML='';
+  for(var i=0;i<4;i++){
+    var div=document.createElement('div');div.className='fslot';
+    if(i===0&&MF.cor)div.style.borderColor=MF.cor+'77';
+    var src=fotos[i];
+    if(src){
+      div.innerHTML='<img src="'+src+'"><button class="frm" data-i="'+i+'" onclick="remFoto(this.dataset.i)">✕</button>'+(i===0?'<div class="fcapa">CAPA</div>':'');
+    } else {
+      var add=document.createElement('div');add.style.cssText='display:flex;flex-direction:column;align-items:center;gap:4px;color:#2a4a38;pointer-events:none';add.innerHTML='<span style="font-size:22px">+</span><span style="font-size:9px;text-transform:uppercase">Foto '+(i+1)+'</span>';
+      var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.style.cssText='position:absolute;inset:0;opacity:0;cursor:pointer';
+      (function(idx){inp.onchange=function(){addFoto(idx,this);};})(i);
+      div.appendChild(add);div.appendChild(inp);
+    }
+    el.appendChild(div);
+  }
+}
+function addFoto(i,inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){MF.fotos=MF.fotos||[];MF.fotos[i]=e.target.result;MF.fotos=MF.fotos.filter(Boolean);renderFotos();};r.readAsDataURL(f);}
+function remFoto(i){MF.fotos=MF.fotos||[];MF.fotos.splice(parseInt(i),1);renderFotos();}
+
+// salvar
+function mSave(){
+  syncZag();syncAtk();
+  if(!MF.nome.trim()){alert('Informe o nome do time.');return;}
+  MF.ataqueAtivo=MAtk;
+  function pn(v){return(v===''||v==null)?'':(parseFloat(v)||'');}
+  function pp(p){if(!p)return p;return Object.assign({},p,{diametro:pn(p.diametro),altura:pn(p.altura),cava:pn(p.cava),atrito:pn(p.atrito),grau:pn(p.grau),grauCaida:p.perfil==='caida'?pn(p.grauCaida):'',quantidade:p.quantidade===''?'':(parseInt(p.quantidade)||''),peso:pn(p.peso)});}
+  MF.valorPago=pn(MF.valorPago);MF.valorVenda=pn(MF.valorVenda);
+  MF.zagueiro=pp(MF.zagueiro);MF.ataques=MF.ataques.map(pp);
+  var isEdit=!!editId;
+  if(isEdit){T=T.map(function(t){return t.id===editId?Object.assign({},MF,{id:editId}):t;});}
+  else{MF.id=Date.now();T.push(MF);}
+  persist((isEdit?'Editado: ':'Adicionado: ')+MF.nome);
+  closeModal();
+}
+renderAll();
+</script>
+</body>
+</html>
